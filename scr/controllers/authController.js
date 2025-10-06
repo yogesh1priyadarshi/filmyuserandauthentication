@@ -1,0 +1,67 @@
+const validator = require("validator");
+const userService = require("../services/authService");
+
+const signupUser = async (req, res) => {
+  try {
+    const {fullName, email, password } = req.body;
+    // Check required fields
+    if (!email || !password || !fullName) {
+      return res.status(400).json({
+        success: false,
+        message: "Full Name ,Email and password are required.",
+      });
+    }
+
+    // Validate email
+    if (!validator.isEmail(email)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid email format.",
+      });
+    }
+
+    // Validate password strength
+    const isStrongPassword = validator.isStrongPassword(password, {
+      minLength: 8,
+      minLowercase: 1,
+      minUppercase: 1,
+      minNumbers: 1,
+      minSymbols: 1,
+    });
+
+    if (!isStrongPassword) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Password must be at least 8 characters long and include uppercase, lowercase, number, and symbol.",
+      });
+    }
+
+    const newUser = await userService.createUser(fullName,email, password);
+
+    res.status(201).json({
+      success: true,
+      message: "User registered successfully!",
+      data: {FullName: newUser.fullName,userId:newUser._id, email:newUser.email, username:newUser.userName}
+    });
+
+  } catch (err) {
+   console.error("Signup error:", err.message);
+
+    // Check if it's a known error
+    if (err.message === "User already exists") {
+      return res.status(400).json({
+        success: false,
+        message: err.message,
+      });
+    }
+
+    // Otherwise send generic error
+    res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};
+
+module.exports = { signupUser };
