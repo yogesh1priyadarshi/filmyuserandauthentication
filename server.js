@@ -44,7 +44,7 @@ app.use(limiter);
 
 // CORS configuration (only allow trusted domains)
 app.use(cors({
-  origin: ["https://localhost:5317"], 
+  origin: ["http://localhost:5173"], 
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true,
 }));
