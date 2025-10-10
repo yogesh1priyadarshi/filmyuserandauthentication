@@ -4,9 +4,11 @@ const getProfileByEmail = async (email) => {
   return await User.findOne({ email });
 };
 
-const getProfileById = async(_id) =>{
-    return await User.findById(_id);
-}
+const getProfileById = async (_id) => {
+  const user = await User.findById(_id).select("_id fullName email userName");
+  return user;
+};
+
 
 module.exports = {
     getProfileByEmail,

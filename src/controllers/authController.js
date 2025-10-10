@@ -135,4 +135,24 @@ const loginUser = async (req, res) => {
   }
 };
 
-module.exports = { signupUser, loginUser };
+const logoutUser = async (req, res) => {
+  try {
+    // Clear the JWT cookie by setting it to empty and expiring it immediately
+   res.clearCookie("filmyJWTToken", {
+      httpOnly: true,
+      secure: false,       // ❌ use true in production (HTTPS)
+      sameSite: "lax",     // use "None" only if frontend is on a different domain with HTTPS
+      path: "/",           // must match the path used when setting the cookie
+    });
+
+    return res.status(200).json({
+      success:true,
+      message: "Logged out successfully" });
+  } catch (err) {
+    console.error("Logout error:", err);
+    return res.status(500).json({ message: "Server error during logout" });
+  }
+};
+
+
+module.exports = { signupUser, loginUser, logoutUser };
