@@ -8,7 +8,7 @@ const mongoSanitize = require("express-mongo-sanitize");
 const xss = require("xss-clean");
 const morgan = require("morgan");
 
-const { connectMongoDB } = require("./scr/configs/MongDBConfigs");
+const { connectMongoDB } = require("./src/configs/MongDBConfigs");
 
 const PORT = process.env.PORT || 5000;
 const app = express();
@@ -51,7 +51,7 @@ app.use(cors({
 
 // Router
 
-app.use("/api/v1", require("./scr/routes/apiRouter"));
+app.use("/api/v1", require("./src/routes/apiRouter"));
 
 // Global error handdler
 
