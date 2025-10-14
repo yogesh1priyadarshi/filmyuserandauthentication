@@ -10,6 +10,8 @@ const morgan = require("morgan");
 
 const { connectMongoDB } = require("./src/configs/MongDBConfigs");
 
+const userProfileRoute=require("./src/routes/userProfileRoute")   //import userprofile route
+
 const PORT = process.env.PORT || 5000;
 const app = express();
 
@@ -49,6 +51,10 @@ app.use(cors({
   credentials: true,
 }));
 
+
+//userProfile router
+app.use("/api/profileuser",userProfileRoute)
+
 // Router
 
 app.use("/api/v1", require("./src/routes/apiRouter"));
@@ -61,6 +67,7 @@ app.use((err, req, res, next) => {
 });
 
 // connect mongoDB and server start
+
 
 (async () => {
   try {
