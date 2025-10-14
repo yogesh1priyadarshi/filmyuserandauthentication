@@ -19,6 +19,30 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    
+    //profiles fields
+    profileImage:{
+        type:String,
+        default:""
+    },
+    dob:{
+        type:Date,
+        default:null,
+    },
+    gender:{
+        type:String,
+        enum: ["Male", "Female", "Other"],
+        default:"",
+    },
+    phoneNumber:{
+        type:String,
+        default:"",
+    },
+    about:{
+        type:String,
+        default:""
+
+    },
 
     // Movies the user has viewed
     viewedMovies: [{
