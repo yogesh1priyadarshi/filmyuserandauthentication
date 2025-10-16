@@ -1,18 +1,18 @@
 const jwt = require("jsonwebtoken");
 
-const { getProfileByEmail, getProfileById } = require("../services/profileService");
+const {  getProfileById } = require("../services/profileService");
 
  const authCheck = async (req, res, next) => {
   try {
+    console.log(req.cookies);
     const token = req.cookies?.filmyJWTToken;
     if (!token) {
-      return res.status(401).json({ message: "Unauthorized: No token provided" });
+      return res.status(401).json({ 
+        success:false,
+        message: "Unauthorized: No token provided" });
     }
-
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    console.log("decoded here",decoded);
     const {id} = decoded;
-    getProfileByEmail
     req.user = await getProfileById(id);
     next();
   } catch (error) {

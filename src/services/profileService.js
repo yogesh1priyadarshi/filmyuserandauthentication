@@ -5,7 +5,7 @@ const getProfileByEmail = async (email) => {
 };
 
 const getProfileById = async (_id) => {
-  const user = await User.findById(_id).select("_id fullName email userName");
+  const user = await User.findById(_id).select("_id fullName email userName profileImage");
   return user;
 };
 
