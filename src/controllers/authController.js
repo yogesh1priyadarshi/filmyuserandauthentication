@@ -112,7 +112,7 @@ const loginUser = async (req, res) => {
     res.cookie("filmyJWTToken", filmyJWTToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "Strict", // CSRF protection
+      sameSite: "none", // CSRF protection
       maxAge: 24 * 60 * 60 * 1000,
     });
 
@@ -140,8 +140,8 @@ const logoutUser = async (req, res) => {
     // Clear the JWT cookie by setting it to empty and expiring it immediately
    res.clearCookie("filmyJWTToken", {
       httpOnly: true,
-      secure: false,       // ❌ use true in production (HTTPS)
-      sameSite: "lax",     // use "None" only if frontend is on a different domain with HTTPS
+      secure:process.env.NODE_ENV === "production" ,       // ❌ use true in production (HTTPS)
+      sameSite: "none",     // use "None" only if frontend is on a different domain with HTTPS
       path: "/",           // must match the path used when setting the cookie
     });
 

@@ -5,10 +5,10 @@ const getProfileByEmail = async (email) => {
 };
 
 const getProfileById = async (_id) => {
-  const user = await User.findById(_id).select("_id fullName email userName profileImage");
+  const user = await User.findById(_id)
+    .select("-password -__v"); 
   return user;
 };
-
 
 module.exports = {
     getProfileByEmail,
