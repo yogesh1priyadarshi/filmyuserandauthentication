@@ -61,6 +61,26 @@ const updatingUserProfile=async (req,res)=>{
     }
 }
 
-module.exports={getUserprofile,updatingUserProfile,fetchProfile}
+const togglePrivateAccount = async (req,res)=>{
+    try{
+        const user = await User.findByIdAndUpdate(
+    req.user._id,
+    { isPrivate: req.body.isPrivate },
+    { new: true }
+  );
+   return res.status(200).json({
+        success:true,
+        message:"toggle private account",
+        data:user
+    })
+    }catch(e){
+        res.status(500).json({
+            success:false,
+            message:e.message
+        })
+    }
+}
+
+module.exports={getUserprofile,updatingUserProfile,fetchProfile,togglePrivateAccount}
 
 

@@ -1,5 +1,5 @@
 const express = require("express");
-const { fetchProfile, getUserprofile, updatingUserProfile } = require("../controllers/profileController");
+const { fetchProfile, getUserprofile, updatingUserProfile, togglePrivateAccount } = require("../controllers/profileController");
 const { authCheck } = require("../middleWare/authMiddleWare");
 const upload=require("../middleWare/uploadCloud");
 const userModel = require("../models/userModel");
@@ -12,6 +12,12 @@ router.get("/fetch",authCheck,fetchProfile);
 router.get("/fulldetails",authCheck,getUserprofile)
 
 router.put("/update",authCheck,updatingUserProfile)
+
+router.patch("/togglePrivateAccount", authCheck, togglePrivateAccount);
+
+
+
+
 
 // Handle profile upload
 router.post("/upload-profile",authCheck, upload.single("profile"), async(req, res) => {

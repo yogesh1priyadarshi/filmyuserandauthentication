@@ -4,7 +4,6 @@ const {  getProfileById } = require("../services/profileService");
 
  const authCheck = async (req, res, next) => {
   try {
-    console.log(req.cookies);
     const token = req.cookies?.filmyJWTToken;
     if (!token) {
       return res.status(401).json({ 
