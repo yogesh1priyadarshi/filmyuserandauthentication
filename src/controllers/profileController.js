@@ -20,7 +20,25 @@ const fetchProfile = async(req, res)=>{
     }
 
 }
+// fetch all user
+const fetchAllProfile = async(req, res)=>{
+    try{
+        const users = await User.find();
+        return res.status(200).json({
+            success:true,
+            message:"profile fetched",
+            data:users
+        })
+    }catch(err){
+          console.error(" profile fetch error:", err.message);
+    res.status(err.statusCode || 500).json({
+      success: false,
+      message: err.message || "Something Went Wrong",
+    });
 
+    }
+
+}
 //Get user profile details
 
 const getUserprofile = async (req, res) => {
@@ -81,6 +99,6 @@ const togglePrivateAccount = async (req,res)=>{
     }
 }
 
-module.exports={getUserprofile,updatingUserProfile,fetchProfile,togglePrivateAccount}
+module.exports={getUserprofile,updatingUserProfile,fetchProfile,togglePrivateAccount,fetchAllProfile}
 
 

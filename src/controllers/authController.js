@@ -120,6 +120,7 @@ const loginUser = async (req, res) => {
       success: true,
       message: "User Login successfully!",
       data: {
+        id:user._id,
         fullName: user.fullName,
         email: user.email,
         userName: user.userName,

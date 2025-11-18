@@ -51,19 +51,15 @@ app.use(cors({
 
 
 // Router
-
 app.use("/api/v1", require("./src/routes/apiRouter"));
 
 // Global error handdler
-
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ message: "Something went wrong!" });
 });
 
 // connect mongoDB and server start
-
-
 (async () => {
   try {
     await connectMongoDB();

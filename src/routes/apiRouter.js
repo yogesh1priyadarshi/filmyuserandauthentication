@@ -6,7 +6,10 @@ router.use("/auth",require("./authRouter"));
 
 router.use("/profile",require("./profileRouter"));
 
-//router.use("/notification",require("../routes"))
+router.use("/users",require("./userRouter"));
 
+router.use("/settings",require("./settings.routes"))
+
+//router.use("/notification",require("../routes"))
 
 module.exports = router;
