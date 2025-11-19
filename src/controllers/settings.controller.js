@@ -5,14 +5,16 @@ const { sendEmailOTP, generateOTP } = require("../services/twofa.service.js");
 
  const getSettings = async (req, res, next) => {
   try {
-    const userId = req.user._id;
+    const userId = req.user.id;
+    console.log("userId ", userId);
     let settings = await UserSettings.findOne({ userId });
     if (!settings) {
       // create default if absent
       settings = await UserSettings.create({ userId });
     }
-    res.json(settings);
+   return res.json(settings);
   } catch (err) {
+    console.log("error ",err);
     next(err);
   }
 };
@@ -20,14 +22,14 @@ const { sendEmailOTP, generateOTP } = require("../services/twofa.service.js");
 // Generic patch: accepts { path: "privacy.visibility", value: "friends" }
  const patchSetting = async (req, res, next) => {
   try {
-    const userId = req.user._id;
+    const userId = req.user.id;
     const { path, value } = req.body;
     if (!path) return res.status(400).json({ message: "Missing path" });
 
     // Validate allowed paths if needed
     const allowedRoot = ["privacy.visibility","privacy.twoFactorAuth","notifications.push","notifications.email","app.theme","app.language"];
     // optionally allow pattern matching
-    // if (!allowedRoot.includes(path)) return res.status(403).json({ message: "Not allowed" });
+     if (!allowedRoot.includes(path)) return res.status(403).json({ message: "Not allowed" });
 
     const update = { $set: { [path]: value } };
     const updated = await UserSettings.findOneAndUpdate({ userId }, update, { new: true, upsert: true });
@@ -36,6 +38,7 @@ const { sendEmailOTP, generateOTP } = require("../services/twofa.service.js");
     next(err);
   }
 };
+
 
  const addBlockedUser = async (req, res, next) => {
   try {
@@ -53,6 +56,8 @@ const { sendEmailOTP, generateOTP } = require("../services/twofa.service.js");
     next(err);
   }
 };
+
+
 
  const removeBlockedUser = async (req, res, next) => {
   try {

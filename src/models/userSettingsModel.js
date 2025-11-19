@@ -1,5 +1,5 @@
 // models/UserSettings.js
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const PrivacySchema = new mongoose.Schema({
   visibility: {
@@ -44,4 +44,4 @@ const UserSettingsSchema = new mongoose.Schema(
 
 UserSettingsSchema.index({ userId: 1 });
 
-export default mongoose.model("UserSettings", UserSettingsSchema);
+module.exports =  mongoose.model("UserSettings", UserSettingsSchema);
