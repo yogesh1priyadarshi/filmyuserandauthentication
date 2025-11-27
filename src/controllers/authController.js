@@ -4,12 +4,12 @@ const { generateJWTToken } = require("../utils/JWTToken");
 
 const signupUser = async (req, res) => {
   try {
-    const { fullName, email, password } = req.body;
+    const {  email, password } = req.body;
     // Check required fields
-    if (!email || !password || !fullName) {
+    if (!email || !password ) {
       return res.status(400).json({
         success: false,
-        message: "Full Name ,Email and password are required.",
+        message: "Email and Password are required.",
       });
     }
 
@@ -38,13 +38,12 @@ const signupUser = async (req, res) => {
       });
     }
 
-    const newUser = await userService.createUser(fullName, email, password);
+    const newUser = await userService.createUser( email, password);
 
     res.status(201).json({
       success: true,
       message: "User registered successfully!",
       data: {
-        FullName: newUser.fullName,
         userId: newUser._id,
         email: newUser.email,
         username: newUser.userName,

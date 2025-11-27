@@ -2,7 +2,7 @@ const User = require("../models/userModel");
 const bcrypt = require("bcrypt");
 const SALT = Number(process.env.SALT);
 
-const createUser = async (fullName, email, password) => {
+const createUser = async (email, password) => {
   const existingUser = await User.findOne({ email });
   if (existingUser) {
     throw new Error("User already exists");
@@ -18,7 +18,7 @@ const createUser = async (fullName, email, password) => {
     username = `${baseUsername}${counter++}`;
   }
 
-  const newUser = new User({ fullName ,email, password: hashedPassword,userName:username });
+  const newUser = new User({ email, password: hashedPassword,userName:username });
   await newUser.save();
   return newUser;
 };
